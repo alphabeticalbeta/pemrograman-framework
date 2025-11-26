@@ -50,18 +50,25 @@
         @foreach ($products ?? [] as $product)
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
-                    {{-- 2. TAMPILKAN DATA DINAMIS --}}
+                    {{-- TAMPILKAN GAMBAR --}}
                     <img src="{{ $product['image'] }}" class="card-img-top" alt="{{ $product['title'] }}" style="height: 200px; object-fit: cover;">
+
                     <div class="card-body text-center">
+                        {{-- TAMPILKAN JUDUL & DESKRIPSI --}}
                         <h5 class="card-title">{{ $product['title'] }}</h5>
                         <p class="card-text text-muted">{{ $product['description'] }}</p>
-                        <a href="#" class="btn {{ $product['button_class'] }} btn-sm">Lihat Detail</a>
+
+                        {{-- 2. TOMBOL DINAMIS --}}
+                        {{-- Kita ganti href="#" dengan route yang membawa ID --}}
+                        <a href="{{ route('product.detail', $product['id']) }}" class="btn {{ $product['button_class'] }} btn-sm">
+                            Lihat Detail
+                        </a>
+
                     </div>
                 </div>
             </div>
         @endforeach
         {{-- 3. LOOPING SELESAI --}}
-
     </div>
 </div>
 

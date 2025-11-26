@@ -43,6 +43,13 @@
                         </ul>
                     </li>
 
+                    {{-- Tambahkan di dalam <ul class="navbar-nav ..."> --}}
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-primary ms-2 px-3" href="{{ route('products.create') }}">
+                            + Tambah Produk
+                        </a>
+                    </li>
+
                     {{-- Dropdown Menu 2: Akun --}}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAkun" role="button" data-bs-toggle="dropdown" aria-expanded="false">
