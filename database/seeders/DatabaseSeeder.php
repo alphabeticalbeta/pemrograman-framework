@@ -21,5 +21,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        // Pastikan memanggil ProductSeeder agar data produk masuk
+        $this->call([\Database\Seeders\ProductSeeder::class]);
     }
 }
